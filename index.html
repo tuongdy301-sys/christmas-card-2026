@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -17,23 +16,506 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #020611;
+  background: #000;
   font-family: Georgia, serif;
 }
 
 canvas {
   display: block;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   touch-action: none;
+}
+
+#title {
+  position: fixed;
+  top: 5%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+  color: #ffe9a0;
+  font-size: clamp(25px, 5vw, 48px);
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow:
+    0 0 8px #ffd700,
+    0 0 20px #ff9d00,
+    0 0 40px #ff5e00;
+}
+
+#title .wave-char {
+  display: inline-block;
+  animation: titleWave 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+#title .wave-space {
+  display: inline-block;
+  width: 0.45em;
+}
+
+#subtitle {
+  position: fixed;
+  top: 13%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 5;
+  color: #fff1c7;
+  font-size: clamp(12px, 2.5vw, 17px);
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+@keyframes titleWave {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+/* TRANG LÁ THƯ */
+
+#letterPage {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0,0,0,.85);
+  backdrop-filter: blur(9px);
+}
+
+.letter-paper {
+  width: min(430px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px 25px;
+  border: 3px solid #d6a84b;
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse, #fff8df, #efd6a1);
+  box-shadow:
+    0 0 25px rgba(255,210,100,.5),
+    0 0 80px rgba(255,190,60,.2);
+  color: #643d22;
+  text-align: center;
+  animation: letterAppear .8s ease;
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.letter-decoration {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.letter-paper h1 {
+  color: #a51d25;
+  font-size: clamp(24px, 6vw, 33px);
+  margin-bottom: 20px;
+}
+
+.letter-paper p {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 13px;
+}
+
+.letter-signature {
+  margin-top: 25px;
+  color: #a51d25;
+  font-style: italic;
+  font-size: 21px;
+}
+
+.letter-close {
+  margin-top: 24px;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  background: #a51d25;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#hint {
+  position: fixed;
+  bottom: 5%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #ffe8b0;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px #ffd700;
+  pointer-events: none;
+  z-index: 5;
+}
+/* ===== MÀN HÌNH MẬT KHẨU ===== */
+
+#passwordScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 40%,
+        #173b63 0%,
+        #08182e 55%,
+        #020611 100%);
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#passwordScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.password-card {
+    position: relative;
+    z-index: 2;
+
+    width: min(88%, 380px);
+    padding: 30px 24px;
+
+    text-align: center;
+
+    border: 2px solid rgba(190, 230, 255, 0.8);
+    border-radius: 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.17),
+        rgba(100,170,220,0.12)
+    );
+
+    box-shadow:
+        0 0 25px rgba(120,210,255,0.3),
+        inset 0 0 25px rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(14px);
+
+    animation: cardAppear 1.2s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.password-card h1 {
+    color: #fff4cf;
+    font-size: 29px;
+    margin: 8px 0;
+    text-shadow: 0 0 15px #ffdc83;
+}
+
+.password-subtitle {
+    color: #d9efff;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.snow-icon {
+    font-size: 35px;
+    animation: snowRotate 5s linear infinite;
+}
+
+@keyframes snowRotate {
+    to { transform: rotate(360deg); }
+}
+
+.gift-icon {
+    font-size: 58px;
+    margin: 10px 0;
+    animation: giftBounce 2s ease-in-out infinite;
+}
+
+@keyframes giftBounce {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-9px) rotate(5deg); }
+}
+
+.password-label {
+    color: white;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+#christmasPassword {
+    display: block;
+    width: 100%;
+    height: 55px;
+
+    border: 2px solid #b8e8ff;
+    border-radius: 18px;
+
+    outline: none;
+
+    background: rgba(255,255,255,0.16);
+
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 13px;
+    text-align: center;
+
+    box-shadow: 0 0 15px rgba(120,220,255,0.2);
+
+    transition: .3s;
+}
+
+#christmasPassword::placeholder {
+    color: rgba(255,255,255,.65);
+    letter-spacing: 8px;
+}
+
+#christmasPassword:focus {
+    border-color: #fff1b5;
+    box-shadow: 0 0 20px rgba(255,230,160,.5);
+}
+
+#unlockButton {
+    width: 100%;
+    margin-top: 17px;
+    padding: 15px 10px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #d9f5ff,
+        #91d9ff,
+        #e9faff
+    );
+
+    color: #123b60;
+    font-size: 15px;
+    font-weight: bold;
+
+    box-shadow: 0 5px 18px rgba(100,200,255,.35);
+
+    cursor: pointer;
+    transition: .25s;
+}
+
+#unlockButton:active {
+    transform: scale(.95);
+}
+
+#unlockButton:hover {
+    box-shadow: 0 0 25px #a9e8ff;
+}
+
+#passwordMessage {
+    min-height: 22px;
+    margin-top: 15px;
+    color: #fff1c5;
+    font-size: 13px;
+}
+
+.decoration {
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+/* ===== HIỆU ỨNG BĂNG BAY CHÉO ===== */
+
+.ice-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ice-streak {
+    position: absolute;
+    top: -15%;
+    right: -15%;
+
+    width: 3px;
+    height: 100px;
+
+    border-radius: 50%;
+    opacity: 0;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #dffaff,
+        #8ce7ff,
+        white,
+        transparent
+    );
+
+    box-shadow:
+        0 0 8px #9eeaff,
+        0 0 18px #72dfff;
+
+    transform: rotate(-42deg);
+
+    animation: iceFly linear infinite;
+}
+
+@keyframes iceFly {
+    0% {
+        transform: translate(0, 0) rotate(-42deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .9;
+    }
+
+    85% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translate(-125vw, 125vh) rotate(-42deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .password-card {
+        padding: 25px 20px;
+    }
+
+    .password-card h1 {
+        font-size: 25px;
+    }
 }
 </style>
 </head>
 
 <body>
+<!-- MÀN HÌNH NHẬP MẬT KHẨU -->
+<div id="passwordScreen">
+    <div class="ice-layer" id="iceLayer"></div>
+
+    <div class="password-card">
+        <div class="snow-icon">❄️</div>
+
+        <h1>Merry Christmas</h1>
+        <p class="password-subtitle">
+            Một món quà Giáng Sinh đang chờ bạn!
+        </p>
+
+        <div class="gift-icon">🎁</div>
+
+        <p class="password-label">Nhập mật khẩu để mở quà</p>
+
+        <input
+            id="christmasPassword"
+            type="password"
+            maxlength="4"
+            inputmode="numeric"
+            placeholder="✦ ✦ ✦ ✦"
+            autocomplete="off"
+        >
+
+        <button id="unlockButton" type="button">
+            Mở cánh cửa Giáng Sinh ✨
+        </button>
+
+        <p id="passwordMessage">
+            Chúc bạn có một mùa Noel thật ấm áp!
+        </p>
+
+        <div class="decoration">🎄 ⭐ ❄️ ⭐ 🎄</div>
+    </div>
+</div>
+
 <canvas id="scene"></canvas>
 
+<div id="title">MERRY CHRISTMAS</div>
+<div id="subtitle">WISH YOU A MAGICAL CHRISTMAS</div>
+<div id="hint">✨ Chạm vào màn hình để tạo pháo hoa ✨</div>
+
+<!-- TRANG THƯ CHÚC GIÁNG SINH -->
+
+<div id="letterPage">
+  <div class="letter-paper">
+
+    <div class="letter-decoration">🎄 ✨ 🎁</div>
+
+    <div id="letterBadge" style="font-size:13px;letter-spacing:1px;color:#b45309;margin-bottom:8px;font-weight:bold;"></div>
+
+    <h1 id="letterTitle">Merry Christmas!</h1>
+
+    <div id="letterBody">
+      <p>Gửi đến bạn!</p>
+      <p>
+        Giáng Sinh lại về, mang theo những ánh đèn lung linh,
+        những bông tuyết trắng và niềm vui ấm áp.
+      </p>
+    </div>
+
+    <div id="letterSign" class="letter-signature">
+      With Love ❤️
+    </div>
+
+    <div class="letter-decoration">
+      ❄️ 🎅🏻 ❄️
+    </div>
+
+    <button class="letter-close"
+      onclick="closeChristmasLetter()">
+      Đóng lá thư
+    </button>
+
+  </div>
+</div>
+
 <script>
+
+// ==========================================
+// 1. KHỞI TẠO BIẾN TRẠNG THÁI & CANVAS
+// ==========================================
+
+let christmasStarted = false;
+let christmasStartTime = 0;
+
 const canvas = document.getElementById("scene");
 const ctx = canvas.getContext("2d");
 
@@ -43,6 +525,7 @@ let dpr = 1;
 
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
+
   width = window.innerWidth;
   height = window.innerHeight;
 
@@ -55,21 +538,38 @@ function resize() {
 window.addEventListener("resize", resize);
 resize();
 
-// ========================================
-// 1. PHÉP CHIẾU KHÔNG GIAN 3D
-// ========================================
 
-function project(x, y, z, angle, scale, camY = -10) {
+// ==========================================
+// 2. HÀM CHIẾU TỌA ĐỘ 3D
+// ==========================================
+
+const cameraControl = {
+  yaw: 0,
+  pitch: 0.14,
+  zoom: 1,
+  dragging: false,
+  lastX: 0,
+  lastY: 0,
+  moved: false,
+  pinchDist: 0,
+  autoSpin: true
+};
+
+function project(x, y, z, angle, scale, camY = -10, pitch = 0, zoom = 1) {
   const cosA = Math.cos(angle);
   const sinA = Math.sin(angle);
-
   const rx = x * cosA - z * sinA;
-  const rz = x * sinA + z * cosA;
-  const ry = y + camY;
+  const rz0 = x * sinA + z * cosA;
+
+  const cosP = Math.cos(pitch);
+  const sinP = Math.sin(pitch);
+  const ry0 = y + camY;
+  const ry = ry0 * cosP - rz0 * sinP;
+  const rz = ry0 * sinP + rz0 * cosP;
 
   const fov = 720;
   const distance = 620 - rz;
-  const factor = fov / Math.max(80, distance);
+  const factor = (fov / Math.max(80, distance)) * zoom;
 
   return {
     sx: width * 0.5 + rx * factor * scale,
@@ -79,83 +579,89 @@ function project(x, y, z, angle, scale, camY = -10) {
   };
 }
 
-// ========================================
-// 2. TUYẾT RƠI
-// ========================================
+
+// ==========================================
+// 3. TUYẾT RƠI
+// ==========================================
 
 const snow = [];
 
 for (let i = 0; i < 240; i++) {
+
   snow.push({
-    x: (Math.random() - 0.5) * 900,
-    y: (Math.random() - 0.5) * 650,
-    z: (Math.random() - 0.5) * 600,
+    x: (Math.random() - .5) * 900,
+    y: (Math.random() - .5) * 650,
+    z: (Math.random() - .5) * 600,
     r: 1.2 + Math.random() * 2.4,
-    speedY: 0.7 + Math.random() * 1.4,
-    driftX: (Math.random() - 0.5) * 0.45,
-    alpha: 0.45 + Math.random() * 0.55
+    speed: .7 + Math.random() * 1.4,
+    drift: (Math.random() - .5) * .45,
+    alpha: .45 + Math.random() * .55
   });
+
 }
 
-function updateAndDrawSnow() {
+function drawSnow() {
+
   for (const p of snow) {
-    p.y -= p.speedY;
-    p.x += p.driftX + Math.sin(p.y * 0.015) * 0.15;
+
+    p.y -= p.speed;
+    p.x += p.drift + Math.sin(p.y * .015) * .15;
 
     if (p.y < -330) {
       p.y = 330;
-      p.x = (Math.random() - 0.5) * 900;
+      p.x = (Math.random() - .5) * 900;
     }
 
-    const pr = project(p.x, p.y, p.z, 0, 1, 0);
+    const q = project(p.x, p.y, p.z, 0, 1, 0);
 
     ctx.beginPath();
-    ctx.arc(
-      pr.sx,
-      pr.sy,
-      Math.max(0.8, p.r * pr.scale),
-      0,
-      Math.PI * 2
-    );
+    ctx.arc(q.sx, q.sy,
+      Math.max(.8, p.r * q.scale), 0, Math.PI * 2);
 
     ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
     ctx.fill();
   }
+
 }
 
-// ========================================
-// 3. VÒNG TRÒN ÁNH SÁNG DƯỚI GỐC CÂY
-// ========================================
+
+// ==========================================
+// 4. VÒNG TRÒN ÁNH SÁNG DƯỚI GỐC
+// ==========================================
 
 const baseDots = [];
 
 const ringRadii = [65, 95, 125, 155, 185, 215, 245];
 
 ringRadii.forEach((rad, idx) => {
+
   const count = 24 + idx * 14;
 
   for (let i = 0; i < count; i++) {
-    const theta = (i / count) * Math.PI * 2;
+
+    const theta = i / count * Math.PI * 2;
 
     baseDots.push({
       x: Math.cos(theta) * rad,
       y: -175,
       z: Math.sin(theta) * rad,
-      size: 1.4 + (idx % 2) * 0.5
+      size: 1.4 + (idx % 2) * .5
     });
+
   }
+
 });
 
-// ========================================
-// 4. CÂY THÔNG 3D BẰNG HẠT SÁNG
-// ========================================
+
+// ==========================================
+// 5. CÂY THÔNG 3D BẰNG HẠT SÁNG
+// ==========================================
 
 const treeHeight = 330;
 const baseY = -175;
 const maxRadius = 155;
 
 const treeParticles = [];
-const totalTreeParticles = 6000;
 
 const greenPalette = [
   "#166534",
@@ -166,14 +672,18 @@ const greenPalette = [
   "#0f5132"
 ];
 
-for (let i = 0; i < totalTreeParticles; i++) {
-  const t = Math.pow(Math.random(), 0.78);
+for (let i = 0; i < 3400; i++) {
+
+  const t = Math.pow(Math.random(), .78);
 
   const y = baseY + (1 - t) * treeHeight;
-  const tierWave = 1 + 0.08 * Math.sin(t * Math.PI * 16);
+
+  const tierWave = 1 + .08 * Math.sin(t * Math.PI * 16);
 
   const coneRadius = t * maxRadius * tierWave;
-  const r = coneRadius * (0.35 + 0.65 * Math.sqrt(Math.random()));
+
+  const r = coneRadius *
+    (.35 + .65 * Math.sqrt(Math.random()));
 
   const theta = Math.random() * Math.PI * 2;
 
@@ -183,14 +693,16 @@ for (let i = 0; i < totalTreeParticles; i++) {
     z: Math.sin(theta) * r,
     color: greenPalette[i % greenPalette.length],
     size: 1.5 + Math.random() * 1.8,
-    twinkleOffset: Math.random() * Math.PI * 2,
+    twinkle: Math.random() * Math.PI * 2,
     buildOrder: 1 - t
   });
+
 }
 
-// ========================================
-// 5. DÂY ĐÈN XOẮN ỐC
-// ========================================
+
+// ==========================================
+// 6. DÂY ĐÈN XOẮN ỐC
+// ==========================================
 
 const spiralLights = [];
 
@@ -207,10 +719,13 @@ const lightColors = [
 ];
 
 for (let i = 0; i < spiralCount; i++) {
+
   const u = i / spiralCount;
 
-  const y = baseY + (1 - u) * treeHeight * 0.97;
+  const y = baseY + (1 - u) * treeHeight * .97;
+
   const radius = u * maxRadius + 6;
+
   const angle = u * Math.PI * 2 * turns;
 
   spiralLights.push({
@@ -218,23 +733,28 @@ for (let i = 0; i < spiralCount; i++) {
     y,
     z: Math.sin(angle) * radius,
     color: lightColors[i % lightColors.length],
-    size: 2.4 + (i % 3) * 0.6,
-    phase: i * 0.35,
+    size: 2.4 + (i % 3) * .6,
+    phase: i * .35,
     buildOrder: u
   });
+
 }
 
-// ========================================
-// 6. QUẢ CHÂU GIÁNG SINH
-// ========================================
+
+// ==========================================
+// 7. QUẢ CHÂU
+// ==========================================
 
 const ornaments = [];
 
 for (let i = 0; i < 95; i++) {
-  const u = 0.12 + Math.random() * 0.84;
 
-  const y = baseY + (1 - u) * treeHeight * 0.94;
-  const r = u * maxRadius * 0.96;
+  const u = .12 + Math.random() * .84;
+
+  const y = baseY + (1 - u) * treeHeight * .94;
+
+  const r = u * maxRadius * .96;
+
   const theta = Math.random() * Math.PI * 2;
 
   ornaments.push({
@@ -246,35 +766,38 @@ for (let i = 0; i < 95; i++) {
     phase: Math.random() * Math.PI * 2,
     buildOrder: u
   });
+
 }
 
-// ========================================
-// 7. HỘP QUÀ GIÁNG SINH
-// ========================================
 
-function createGiftBox(
-  cx, cz, w, h, d,
-  color, ribbonColor, appearAt
-) {
+// ==========================================
+// 8. HỘP QUÀ DƯỚI GỐC CÂY
+// ==========================================
+
+function createGiftBox(cx, cz, w, h, d, color, ribbonColor, appearAt) {
+
   const pts = [];
-  const cy = baseY + h * 0.5 - 4;
+
+  const cy = baseY + h * .5 - 4;
   const step = 6;
 
   for (let x = -w / 2; x <= w / 2; x += step) {
+
     for (let y = -h / 2; y <= h / 2; y += step) {
+
       for (let z = -d / 2; z <= d / 2; z += step) {
 
         const onSurface =
-          Math.abs(Math.abs(x) - w / 2) < step * 0.6 ||
-          Math.abs(Math.abs(y) - h / 2) < step * 0.6 ||
-          Math.abs(Math.abs(z) - d / 2) < step * 0.6;
+          Math.abs(Math.abs(x) - w / 2) < step * .6 ||
+          Math.abs(Math.abs(y) - h / 2) < step * .6 ||
+          Math.abs(Math.abs(z) - d / 2) < step * .6;
 
         if (!onSurface) continue;
 
         const isRibbon =
-          Math.abs(x) < step * 0.9 ||
-          Math.abs(z) < step * 0.9 ||
-          Math.abs(y) < step * 0.8;
+          Math.abs(x) < step * .9 ||
+          Math.abs(z) < step * .9 ||
+          Math.abs(y) < step * .8;
 
         pts.push({
           x: cx + x,
@@ -283,6 +806,7 @@ function createGiftBox(
           color: isRibbon ? ribbonColor : color,
           size: 2.3
         });
+
       }
     }
   }
@@ -291,51 +815,72 @@ function createGiftBox(
 }
 
 const gifts = [
-  createGiftBox(115, 70, 38, 34, 38, "#ef4444", "#fde047", 0.35),
-  createGiftBox(-105, 85, 42, 32, 40, "#a855f7", "#facc15", 0.42),
-  createGiftBox(35, 130, 36, 30, 36, "#f97316", "#fef08a", 0.48),
-  createGiftBox(-125, -45, 34, 28, 34, "#ec4899", "#fde047", 0.54),
-  createGiftBox(125, -60, 36, 32, 36, "#3b82f6", "#fde047", 0.60)
+
+  createGiftBox(115, 70, 38, 34, 38,
+    "#ef4444", "#fde047", .35),
+
+  createGiftBox(-105, 85, 42, 32, 40,
+    "#a855f7", "#facc15", .42),
+
+  createGiftBox(35, 130, 36, 30, 36,
+    "#f97316", "#fef08a", .48),
+
+  createGiftBox(-125, -45, 34, 28, 34,
+    "#ec4899", "#fde047", .54),
+
+  createGiftBox(125, -60, 36, 32, 36,
+    "#3b82f6", "#fde047", .60)
+
 ];
 
-// ========================================
-// 8. NGÔI SAO TRÊN ĐỈNH CÂY
-// ========================================
+
+// ==========================================
+// 9. NGÔI SAO 5 CÁNH
+// ==========================================
 
 function drawStar3D(topY, angle, scale, progress, time) {
-  if (progress <= 0.01) return;
+
+  if (progress <= .01) return;
 
   const starScale =
     Math.min(1, progress) *
-    (0.95 + 0.05 * Math.sin(time * 5));
+    (.95 + .05 * Math.sin(time * 5));
 
-  const spikes = 5;
   const outerR = 26 * starScale;
   const innerR = 11 * starScale;
 
   const vertices = [];
 
-  for (let i = 0; i < spikes * 2; i++) {
-    const r = i % 2 === 0 ? outerR : innerR;
-    const a = (i * Math.PI) / spikes - Math.PI / 2;
+  for (let i = 0; i < 10; i++) {
 
-    vertices.push(
+    const r = i % 2 === 0 ? outerR : innerR;
+
+    const a = i * Math.PI / 5 - Math.PI / 2;
+
+        vertices.push(
       project(
         Math.cos(a) * r,
         topY + 18 + Math.sin(a) * r,
         0,
         angle,
-        scale
+        scale,
+        -10,
+        cameraControl.pitch,
+        cameraControl.zoom
       )
     );
+
   }
 
   ctx.save();
+
   ctx.beginPath();
 
   vertices.forEach((v, i) => {
+
     if (i === 0) ctx.moveTo(v.sx, v.sy);
     else ctx.lineTo(v.sx, v.sy);
+
   });
 
   ctx.closePath();
@@ -349,480 +894,1164 @@ function drawStar3D(topY, angle, scale, progress, time) {
     36 * scale
   );
 
-  grad.addColorStop(0, "#fffde7");
-  grad.addColorStop(0.6, "#facc15");
+  grad.addColorStop(0, "#fef08a");
+  grad.addColorStop(.6, "#facc15");
   grad.addColorStop(1, "#eab308");
 
   ctx.fillStyle = grad;
   ctx.shadowColor = "#fde047";
-  ctx.shadowBlur = 25;
+  ctx.shadowBlur = 22;
   ctx.fill();
 
   ctx.restore();
 }
 
-// ========================================
-// 9. PHÁO HOA MINI KHI CHẠM MÀN HÌNH
-// ========================================
+
+// ==========================================
+// 10. PHÁO HOA KHI CHẠM MÀN HÌNH
+// ==========================================
 
 const fireworks = [];
 
-const fireworkColors = [
-  "#ff3b30",
-  "#ffd60a",
-  "#38bdf8",
-  "#f472b6",
-  "#a855f7",
-  "#4ade80",
-  "#ffffff",
-  "#fb923c"
-];
-
 function createFirework(x, y) {
 
-  const particleCount = 65;
+  const colors = [
+    "#ff3838",
+    "#ffd700",
+    "#38bdf8",
+    "#f472b6",
+    "#ffffff",
+    "#4ade80"
+  ];
 
-  // Ánh sáng lóe ở tâm
-  fireworks.push({
-    type: "flash",
-    x,
-    y,
-    radius: 3,
-    alpha: 1
-  });
+  const color = colors[
+    Math.floor(Math.random() * colors.length)
+  ];
 
-  // Các hạt pháo hoa
-  for (let i = 0; i < particleCount; i++) {
+  for (let i = 0; i < 65; i++) {
 
     const angle = Math.random() * Math.PI * 2;
-    const speed = 1.5 + Math.random() * 5;
+
+    const speed = 1 + Math.random() * 5;
 
     fireworks.push({
-      type: "particle",
       x,
       y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-
-      color: fireworkColors[
-        Math.floor(Math.random() * fireworkColors.length)
-      ],
-
-      radius: 1.5 + Math.random() * 2.5,
-      alpha: 1,
       life: 1,
-
-      gravity: 0.035 + Math.random() * 0.035,
-      friction: 0.985,
-      trail: []
+      decay: .012 + Math.random() * .018,
+      size: 1 + Math.random() * 2.5,
+      color
     });
+
   }
+
 }
 
-function updateAndDrawFireworks() {
+function drawFireworks() {
 
   for (let i = fireworks.length - 1; i >= 0; i--) {
 
     const p = fireworks[i];
 
-    if (p.type === "flash") {
-
-      p.radius += 2.5;
-      p.alpha -= 0.07;
-
-      if (p.alpha <= 0) {
-        fireworks.splice(i, 1);
-        continue;
-      }
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-
-      ctx.fillStyle = `rgba(255,255,220,${p.alpha})`;
-      ctx.shadowColor = "#ffffff";
-      ctx.shadowBlur = 25;
-      ctx.fill();
-      ctx.restore();
-
-      continue;
-    }
-
-    // Lưu vệt sáng
-    p.trail.push({
-      x: p.x,
-      y: p.y
-    });
-
-    if (p.trail.length > 8) {
-      p.trail.shift();
-    }
-
-    // Cập nhật chuyển động
     p.x += p.vx;
     p.y += p.vy;
 
-    p.vx *= p.friction;
-    p.vy *= p.friction;
-    p.vy += p.gravity;
+    p.vy += .025;
 
-    p.life -= 0.014;
-    p.alpha = Math.max(0, p.life);
+    p.vx *= .99;
+    p.vy *= .99;
+
+    p.life -= p.decay;
+
+    if (p.life <= 0) {
+      fireworks.splice(i, 1);
+      continue;
+    }
 
     ctx.save();
 
-    // Vẽ đuôi ánh sáng
-    for (let j = 0; j < p.trail.length; j++) {
-
-      const t = p.trail[j];
-
-      ctx.beginPath();
-      ctx.arc(
-        t.x,
-        t.y,
-        p.radius * (j / p.trail.length),
-        0,
-        Math.PI * 2
-      );
-
-      ctx.globalAlpha =
-        p.alpha * (j / p.trail.length) * 0.5;
-
-      ctx.fillStyle = p.color;
-      ctx.fill();
-    }
-
-    // Hạt sáng chính
-    ctx.globalAlpha = p.alpha;
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.globalAlpha = p.life;
 
     ctx.fillStyle = p.color;
     ctx.shadowColor = p.color;
-    ctx.shadowBlur = 14;
+    ctx.shadowBlur = 12;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      p.x,
+      p.y,
+      p.size,
+      0,
+      Math.PI * 2
+    );
+
     ctx.fill();
 
     ctx.restore();
 
-    if (p.life <= 0) {
-      fireworks.splice(i, 1);
+  }
+
+}
+
+
+// ==========================================
+// 11. TUẦN LỘC 3D
+// ==========================================
+
+function drawReindeer(x, y, scale, time, leader = false) {
+
+  ctx.save();
+
+  ctx.translate(x, y);
+
+  ctx.scale(scale, scale);
+
+  const bounce = Math.sin(time * 9 + x * .03) * 2;
+
+  ctx.translate(0, bounce);
+
+  // Thân
+  ctx.fillStyle = "#8b542e";
+
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 23, 11, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Bụng
+  ctx.fillStyle = "#d5a06b";
+
+  ctx.beginPath();
+  ctx.ellipse(2, 5, 13, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Cổ
+  ctx.save();
+
+  ctx.translate(15, -9);
+  ctx.rotate(-.3);
+
+  ctx.fillStyle = "#8b542e";
+
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 7, 16, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+
+  // Đầu
+  ctx.fillStyle = "#a66b3c";
+
+  ctx.beginPath();
+  ctx.ellipse(22, -21, 10, 8, -.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Mõm
+  ctx.fillStyle = "#d6a078";
+
+  ctx.beginPath();
+  ctx.ellipse(30, -18, 6, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Mũi đỏ
+  if (leader) {
+
+    ctx.save();
+
+    ctx.shadowColor = "#ff2525";
+    ctx.shadowBlur = 18;
+
+    ctx.fillStyle = "#ff2525";
+
+    ctx.beginPath();
+    ctx.arc(35, -19, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+
+  }
+
+  // Mắt
+  ctx.fillStyle = "#17100b";
+
+  ctx.beginPath();
+  ctx.arc(25, -24, 1.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Tai
+  ctx.fillStyle = "#8b542e";
+
+  ctx.beginPath();
+  ctx.ellipse(16, -28, 4, 7, -.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Sừng
+  ctx.strokeStyle = "#d8c39a";
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+
+  ctx.beginPath();
+
+  ctx.moveTo(19, -28);
+  ctx.lineTo(14, -39);
+  ctx.lineTo(8, -44);
+
+  ctx.moveTo(14, -39);
+  ctx.lineTo(16, -48);
+
+  ctx.moveTo(14, -39);
+  ctx.lineTo(7, -37);
+
+  ctx.moveTo(23, -29);
+  ctx.lineTo(28, -39);
+  ctx.lineTo(34, -44);
+
+  ctx.moveTo(28, -39);
+  ctx.lineTo(27, -48);
+
+  ctx.stroke();
+
+  // Chân
+  ctx.strokeStyle = "#5c351f";
+  ctx.lineWidth = 3;
+
+  const legMove = Math.sin(time * 10 + x) * 5;
+
+  for (let i = 0; i < 4; i++) {
+
+    const lx = -14 + i * 10;
+
+    const move = i % 2 === 0 ? legMove : -legMove;
+
+    ctx.beginPath();
+
+    ctx.moveTo(lx, 6);
+    ctx.lineTo(lx + move, 19);
+    ctx.lineTo(lx + move + 2, 21);
+
+    ctx.stroke();
+
+  }
+
+  // Đuôi
+  ctx.beginPath();
+  ctx.moveTo(-21, -1);
+  ctx.lineTo(-29, -8);
+  ctx.stroke();
+
+  ctx.restore();
+
+}
+
+
+// ==========================================
+// 12. ÔNG GIÀ NOEL VÀ XE TRƯỢT TUYẾT
+// ==========================================
+
+function drawSantaSleigh(time) {
+
+  const totalWidth = width + 700;
+
+  const travel = (time * 75) % totalWidth;
+
+  const flightX = travel - 350;
+
+  const flightY =
+    Math.max(145, height * .30) +
+    Math.sin(time * 1.5) * 7;
+
+  const s = Math.max(
+    .55,
+    Math.min(.85, width / 900)
+  );
+
+  // Kiểm tra vị trí qua giữa màn hình (tránh bị nhảy qua vùng 12px)
+  const currentCycle = Math.floor(
+    (time * 75) / totalWidth
+  );
+
+  if (
+    giftCycle !== currentCycle &&
+    getUnreadGiftsCount() < MAX_DROPPED_GIFTS &&
+    flightX >= width * 0.5
+  ) {
+
+    giftCycle = currentCycle;
+
+    releaseChristmasGift(
+      flightX - 65 * s,
+      flightY + 12 * s
+    );
+
+  }
+
+  ctx.save();
+
+  ctx.translate(flightX, flightY);
+  ctx.scale(s, s);
+
+  // Tuần lộc
+  drawReindeer(95, 0, .9, time);
+  drawReindeer(165, 0, .9, time);
+  drawReindeer(235, 0, .9, time, true);
+
+  // Dây cương
+  ctx.strokeStyle = "#e7c58b";
+  ctx.lineWidth = 1.5;
+
+  ctx.beginPath();
+
+  ctx.moveTo(-65, -3);
+  ctx.lineTo(95, -3);
+  ctx.lineTo(165, -3);
+  ctx.lineTo(235, -3);
+
+  ctx.stroke();
+
+  // Xe trượt
+  ctx.save();
+
+  ctx.shadowColor = "#ffd700";
+  ctx.shadowBlur = 12;
+
+  ctx.fillStyle = "#b91c1c";
+
+  ctx.beginPath();
+
+  ctx.moveTo(-100, -13);
+  ctx.quadraticCurveTo(-78, 5, -30, 5);
+  ctx.lineTo(-5, -9);
+  ctx.lineTo(-14, 7);
+  ctx.quadraticCurveTo(-70, 24, -105, -3);
+
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = "#ffd700";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Thanh trượt
+  ctx.beginPath();
+
+  ctx.moveTo(-112, 10);
+  ctx.quadraticCurveTo(-55, 35, 2, 12);
+  ctx.quadraticCurveTo(12, 8, 0, 5);
+
+  ctx.strokeStyle = "#facc15";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  ctx.restore();
+
+  // Ghế
+  ctx.fillStyle = "#7f1d1d";
+  ctx.fillRect(-72, -22, 15, 20);
+
+  // Thân ông già Noel
+  ctx.fillStyle = "#c1121f";
+
+  ctx.beginPath();
+  ctx.ellipse(-57, -25, 16, 19, -.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Viền áo
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(-70, -14, 26, 4);
+
+  // Đầu
+  ctx.fillStyle = "#f1c6a5";
+
+  ctx.beginPath();
+  ctx.arc(-52, -51, 11, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Râu
+  ctx.fillStyle = "#fff";
+
+  ctx.beginPath();
+  ctx.moveTo(-62, -48);
+  ctx.quadraticCurveTo(-53, -33, -42, -48);
+  ctx.quadraticCurveTo(-43, -59, -62, -48);
+  ctx.fill();
+
+  // Mũ đỏ
+  ctx.fillStyle = "#dc2626";
+
+  ctx.beginPath();
+
+  ctx.moveTo(-63, -57);
+  ctx.lineTo(-48, -76);
+  ctx.lineTo(-40, -55);
+
+  ctx.closePath();
+  ctx.fill();
+
+  // Viền mũ
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(-65, -58, 26, 5);
+
+  ctx.beginPath();
+  ctx.arc(-48, -76, 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Mắt
+  ctx.fillStyle = "#222";
+
+  ctx.beginPath();
+  ctx.arc(-56, -53, 1.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Túi quà
+  ctx.fillStyle = "#8b4513";
+
+  ctx.beginPath();
+  ctx.ellipse(-91, -27, 13, 17, -.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(-94, -43, 6, 28);
+  ctx.fillRect(-104, -31, 25, 5);
+
+  ctx.restore();
+
+}
+
+
+// ==========================================
+// 13–17. HỆ THỐNG 3 HỘP QUÀ RƠI & RESET
+// ==========================================
+
+const MAX_DROPPED_GIFTS = 3;
+const droppedGifts = [];
+let giftCycle = -1;
+
+function getUnreadGiftsCount() {
+  return droppedGifts.filter(g => !g.opened).length;
+}
+
+function getGiftTargetX(slotIndex) {
+  const spread = Math.min(115, width * 0.23);
+  const offsets = [-spread, 0, spread];
+  return width * 0.5 + (offsets[slotIndex] ?? 0);
+}
+
+const GIFT_PALETTES = [
+  { body: "#c51f32", lid: "#ef4444", ribbon: "#ffd700", bow: "#ffe066" },
+  { body: "#1d4ed8", lid: "#3b82f6", ribbon: "#fde047", bow: "#fef08a" },
+  { body: "#7e22ce", lid: "#a855f7", ribbon: "#facc15", bow: "#fef08a" },
+  { body: "#0f766e", lid: "#14b8a6", ribbon: "#fde047", bow: "#fef9c3" },
+  { body: "#c2410c", lid: "#f97316", ribbon: "#fef08a", bow: "#ffffff" }
+];
+
+const CHRISTMAS_LETTERS = [
+  {
+    title: "Ánh sáng đầu mùa",
+    badge: "Điều ước ấm áp",
+    body: [
+      "Giáng sinh này, mong rằng mọi mệt mỏi của bạn đều được đặt nhẹ xuống dưới tán thông sáng đèn.",
+      "Chúc bạn có những buổi tối thật yên, một tách cacao nóng và những tin vui đến đúng lúc cần nhất."
+    ],
+    sign: "Chúc bạn đầu mùa đông thật an lành"
+  },
+  {
+    title: "Lời nhắc dịu dàng",
+    badge: "Bình yên ở lại",
+    body: [
+      "Không cần phải hoàn hảo mới xứng đáng được nhận quà — chỉ cần bạn đã đi qua trọn vẹn một năm là đủ.",
+      "Mong rằng năm tới sẽ dịu dàng hơn với những dự định bạn đang ấp ủ."
+    ],
+    sign: "🎄❤️🎄"
+  },
+  {
+    title: "Hẹn gặp mùa sau",
+    badge: "Trọn vẹn niềm vui",
+    body: [
+      "Hộp quà cuối cùng mở ra một lời hẹn: dù đi xa đến đâu, vẫn luôn có một góc ấm áp chờ bạn quay về.",
+      "Chúc bạn và người thương một mùa Giáng sinh rực rỡ và một năm mới an nhiên."
+    ],
+    sign: "Chúc bạn cuối đông thật hạnh phúc"
+  }
+];
+
+function releaseChristmasGift(x, y) {
+  if (getUnreadGiftsCount() >= MAX_DROPPED_GIFTS) return;
+
+  const slotIndex = droppedGifts.length;
+  const palette = GIFT_PALETTES[Math.floor(Math.random() * GIFT_PALETTES.length)];
+  const letterIndex =
+    (Math.max(0, giftCycle) + droppedGifts.length) % CHRISTMAS_LETTERS.length;
+
+  droppedGifts.push({
+    id: Date.now() + Math.random(),
+    letterIndex,
+    landed: false,
+    landedAt: null,
+    boxOpened: false,
+    opened: false,
+    palette,
+    x,
+    y,
+    targetX: getGiftTargetX(slotIndex),
+    vy: 0,
+    size: 23,
+    rotation: 0
+  });
+}
+
+function resetGiftsToInitialState() {
+  droppedGifts.length = 0;
+  giftCycle = -1;
+}
+
+function drawGiftBox(x, y, size, rotation, time, palette, alpha = 1) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+
+  const pulse = 0.7 + 0.3 * Math.sin(time * 5);
+  ctx.shadowColor = "#ffd700";
+  ctx.shadowBlur = 15 + pulse * 12;
+
+  ctx.fillStyle = palette.body;
+  ctx.fillRect(-size, -size * 0.7, size * 2, size * 1.4);
+
+  ctx.fillStyle = palette.lid;
+  ctx.fillRect(-size * 1.12, -size * 0.85, size * 2.24, size * 0.3);
+
+  ctx.fillStyle = palette.ribbon;
+  ctx.fillRect(-size * 0.16, -size * 0.85, size * 0.32, size * 1.65);
+  ctx.fillRect(-size, -size * 0.12, size * 2, size * 0.25);
+
+  ctx.beginPath();
+  ctx.ellipse(-size * 0.3, -size, size * 0.35, size * 0.2, -0.5, 0, Math.PI * 2);
+  ctx.ellipse(size * 0.3, -size, size * 0.35, size * 0.2, 0.5, 0, Math.PI * 2);
+  ctx.fillStyle = palette.bow;
+  ctx.fill();
+  ctx.restore();
+}
+
+const GIFT_DIM_DELAY_SEC = 30;
+
+function drawChristmasEnvelope(x, y, time, idx = 0) {
+  const bob = Math.sin(time * 4 + idx) * 5;
+  const w = 44;
+  const h = 28;
+
+  ctx.save();
+  ctx.translate(x, y + bob);
+
+  ctx.shadowColor = "#ffd700";
+  ctx.shadowBlur = 14;
+
+  // Thân phong thư
+  ctx.fillStyle = "#fff7e6";
+  ctx.fillRect(-w / 2, -h / 2, w, h);
+
+  // Viền
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#d97706";
+  ctx.strokeRect(-w / 2, -h / 2, w, h);
+
+  // Nắp phong thư
+  ctx.beginPath();
+  ctx.moveTo(-w / 2, -h / 2);
+  ctx.lineTo(0, 3);
+  ctx.lineTo(w / 2, -h / 2);
+  ctx.closePath();
+  ctx.fillStyle = "#ef4444";
+  ctx.fill();
+
+  // Dấu niêm phong vàng
+  ctx.beginPath();
+  ctx.arc(0, 3, 4.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffd700";
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function updateAndDrawDroppedGift(time) {
+  const targetY = height * 0.78;
+
+  const shouldDimAllGifts = droppedGifts.some(
+    g => !g.opened && g.landed && g.landedAt !== null && (time - g.landedAt) >= GIFT_DIM_DELAY_SEC
+  );
+  const giftAlpha = shouldDimAllGifts ? 0.35 : 1;
+
+  droppedGifts.forEach((gift, idx) => {
+    if (gift.opened) return;
+    gift.targetX = getGiftTargetX(idx);
+
+    if (!gift.landed) {
+      gift.vy += 0.13;
+      gift.y += gift.vy;
+      gift.x += (gift.targetX - gift.x) * 0.04;
+      gift.rotation += 0.018;
+
+      if (gift.y >= targetY) {
+        gift.y = targetY;
+        gift.x = gift.targetX;
+        gift.vy = 0;
+        gift.landed = true;
+        gift.landedAt = time;
+        gift.rotation = 0;
+        createFirework(gift.x, gift.y);
+      }
+    } else {
+      gift.x += (gift.targetX - gift.x) * 0.15;
     }
+
+        if (!gift.boxOpened) {
+      drawGiftBox(gift.x, gift.y, gift.size, gift.rotation, time, gift.palette, giftAlpha);
+    } else {
+      ctx.save();
+      ctx.globalAlpha = giftAlpha;
+      drawChristmasEnvelope(gift.x, gift.y - 34, time, idx);
+      ctx.restore();
+    }
+
+  });
+}
+
+function openChristmasLetter(gift) {
+  if (gift) {
+    gift.opened = true;
+    const index =
+      typeof gift.letterIndex === "number" ? gift.letterIndex : 0;
+    const letter =
+      CHRISTMAS_LETTERS[index % CHRISTMAS_LETTERS.length] ||
+      CHRISTMAS_LETTERS[0];
+
+    const titleEl = document.getElementById("letterTitle");
+    const badgeEl = document.getElementById("letterBadge");
+    const bodyEl = document.getElementById("letterBody");
+    const signEl = document.getElementById("letterSign");
+
+    if (titleEl) titleEl.textContent = letter.title;
+    if (badgeEl) badgeEl.textContent = letter.badge;
+    if (bodyEl) {
+      bodyEl.innerHTML = letter.body.map(p => `<p>${p}</p>`).join("");
+    }
+    if (signEl) signEl.textContent = letter.sign;
+  }
+
+  const letterPage = document.getElementById("letterPage");
+  if (letterPage) {
+    letterPage.style.display = "flex";
   }
 }
 
-// Nhận diện chạm màn hình và chuột
-canvas.addEventListener("pointerdown", function(event) {
+function closeChristmasLetter() {
+  const letterPage = document.getElementById("letterPage");
+  if (letterPage) {
+    letterPage.style.display = "none";
+  }
 
-  const rect = canvas.getBoundingClientRect();
+  for (let i = droppedGifts.length - 1; i >= 0; i--) {
+    if (droppedGifts[i].opened) {
+      droppedGifts.splice(i, 1);
+    }
+  }
 
-  const x = event.clientX - rect.left;
-  const y = event.clientY - rect.top;
+  if (droppedGifts.length === 0 && typeof resetGiftsToInitialState === "function") {
+    resetGiftsToInitialState();
+  }
+}
+ 
+// ==========================================
+// 18. XỬ LÝ CHẠM MÀN HÌNH
+// ==========================================
 
-  createFirework(x, y);
+const activePointers = new Map();
+
+canvas.addEventListener("pointerdown", (event) => {
+  if (!christmasStarted) return;
+
+  canvas.setPointerCapture(event.pointerId);
+  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+  cameraControl.dragging = true;
+  cameraControl.moved = false;
+  cameraControl.lastX = event.clientX;
+  cameraControl.lastY = event.clientY;
+
+  if (activePointers.size === 2) {
+    const [p1, p2] = [...activePointers.values()];
+    cameraControl.pinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+  }
 });
 
-// ========================================
-// 10. CHỮ MERRY CHRISTMAS
-// ========================================
+canvas.addEventListener("pointermove", (event) => {
+  if (!christmasStarted || !activePointers.has(event.pointerId)) return;
 
-function drawGreeting(time) {
+  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
-  const pulse = 0.85 + 0.15 * Math.sin(time * 2);
-  const isMobile = width < 600;
+  if (activePointers.size === 2) {
+    const [p1, p2] = [...activePointers.values()];
+    const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    if (cameraControl.pinchDist > 0) {
+      cameraControl.zoom = Math.min(1.55, Math.max(0.65, cameraControl.zoom * (dist / cameraControl.pinchDist)));
+    }
+    cameraControl.pinchDist = dist;
+    cameraControl.moved = true;
+    return;
+  }
 
-  const titleSize = isMobile
-    ? Math.min(30, width * 0.075)
-    : Math.min(48, width * 0.055);
+  const dx = event.clientX - cameraControl.lastX;
+  const dy = event.clientY - cameraControl.lastY;
+  if (Math.hypot(dx, dy) > 4) cameraControl.moved = true;
 
-  const subtitleSize = isMobile ? 12 : 17;
+  cameraControl.yaw += dx * 0.008;
+  cameraControl.pitch = Math.min(0.65, Math.max(-0.35, cameraControl.pitch + dy * 0.005));
+  cameraControl.lastX = event.clientX;
+  cameraControl.lastY = event.clientY;
+});
 
+function handlePointerEnd(event) {
+  if (!activePointers.has(event.pointerId)) return;
+  activePointers.delete(event.pointerId);
+  if (activePointers.size < 2) cameraControl.pinchDist = 0;
+
+  const wasClick = !cameraControl.moved && activePointers.size === 0;
+  cameraControl.dragging = activePointers.size > 0;
+
+  if (wasClick && christmasStarted) {
+    const rect = canvas.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+        for (const gift of droppedGifts) {
+      if (!gift.landed) continue;
+
+      const dx = x - gift.x;
+      const dy = y - gift.y;
+
+      if (!gift.boxOpened && Math.hypot(dx, dy) < 48) {
+        gift.boxOpened = true;
+        createFirework(x, y);
+        return;
+      }
+
+      if (gift.boxOpened) {
+        const envelopeY = gift.y - 34;
+        if (Math.abs(dx) < 42 && Math.abs(y - envelopeY) < 34) {
+          openChristmasLetter(gift);
+          createFirework(x, y);
+          return;
+        }
+      }
+    }
+
+    createFirework(x, y);
+  }
+}
+
+canvas.addEventListener("pointerup", handlePointerEnd);
+canvas.addEventListener("pointercancel", handlePointerEnd);
+
+canvas.addEventListener("wheel", (event) => {
+  if (!christmasStarted) return;
+  event.preventDefault();
+  cameraControl.zoom = Math.min(1.55, Math.max(0.65, cameraControl.zoom - event.deltaY * 0.001));
+}, { passive: false });
+
+// ==========================================
+// 18B. SAO BĂNG BAY NGANG TỪ CAO XUỐNG
+// ==========================================
+
+const shootingStars = [];
+let nextShootingStarAt = 1.2;
+
+function spawnShootingStar() {
+  const fromLeft = Math.random() < 0.75; // Chủ yếu bay từ trái sang phải xuống thấp
+  const startX = fromLeft
+    ? -80 + Math.random() * (width * 0.65)
+    : width * 0.45 + Math.random() * (width * 0.65);
+  const startY = -40 + Math.random() * (height * 0.25);
+
+  const angle = fromLeft
+    ? 0.34 + Math.random() * 0.24   // ~19° - 33° hướng xuống
+    : Math.PI - (0.34 + Math.random() * 0.24);
+
+  const speed = 520 + Math.random() * 340; // px / giây
+  const length = 95 + Math.random() * 95;
+  const palette = ["#fff7d6", "#ffd700", "#bae6fd", "#fde68a"];
+
+  shootingStars.push({
+    x: startX,
+    y: startY,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    length,
+    life: 0,
+    maxLife: 0.75 + Math.random() * 0.45,
+    width: 1.6 + Math.random() * 1.4,
+    color: palette[Math.floor(Math.random() * palette.length)]
+  });
+}
+
+let lastRenderNow = 0;
+
+function updateAndDrawShootingStars(now, elapsed) {
+  if (!lastRenderNow) lastRenderNow = now;
+  const dt = Math.min(0.05, (now - lastRenderNow) / 1000);
+  lastRenderNow = now;
+
+  if (elapsed >= nextShootingStarAt && shootingStars.length < 4) {
+    spawnShootingStar();
+    nextShootingStarAt = elapsed + 1.2 + Math.random() *2.2;
+  }
+
+  for (let i = shootingStars.length - 1; i >= 0; i--) {
+    const s = shootingStars[i];
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.life += dt;
+
+    const progress = s.life / s.maxLife;
+    if (progress >= 1 || s.x < -260 || s.x > width + 260 || s.y > height + 220) {
+      shootingStars.splice(i, 1);
+      continue;
+    }
+
+    const alpha =
+      progress < 0.18
+        ? progress / 0.18
+        : Math.pow(1 - progress, 1.35);
+
+    const speed = Math.hypot(s.vx, s.vy) || 1;
+    const tailX = s.x - (s.vx / speed) * s.length;
+    const tailY = s.y - (s.vy / speed) * s.length;
+
+    ctx.save();
+    const grad = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+    grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+    grad.addColorStop(0.35, s.color);
+    grad.addColorStop(1, "rgba(255, 215, 0, 0)");
+
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = s.width;
+    ctx.lineCap = "round";
+    ctx.shadowColor = s.color;
+    ctx.shadowBlur = 12;
+
+    ctx.beginPath();
+    ctx.moveTo(tailX, tailY);
+    ctx.lineTo(s.x, s.y);
+    ctx.stroke();
+
+    // Đầu sao sáng rõ
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.width * 1.5, 0, Math.PI * 2.25);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// ==========================================
+// 18C. CỰC QUANG PHÍA SAU
+// ==========================================
+
+const auroraRibbons = [
+  { baseY: 0.16, amp: 34, freq: 0.0055, speed: 0.55, phase: 0.0, height: 150, color: "rgba(34, 197, 94, 0.3)" },
+  { baseY: 0.22, amp: 46, freq: 0.0042, speed: 0.38, phase: 2.1, height: 185, color: "rgba(56, 189, 248, 0.28)" },
+  { baseY: 0.12, amp: 28, freq: 0.0068, speed: 0.72, phase: 4.2, height: 130, color: "rgba(168, 85, 247, 0.26)" }
+];
+
+function drawAurora(time) {
   ctx.save();
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
+  ctx.globalCompositeOperation = "screen";
 
-  // Tiêu đề
-  ctx.font = `bold ${titleSize}px Georgia`;
+  const step = Math.max(16, Math.floor(width / 32));
 
-  const titleGradient = ctx.createLinearGradient(
-    width / 2 - 180, 0,
-    width / 2 + 180, 0
-  );
+  for (const r of auroraRibbons) {
+    const baseScreenY = height * r.baseY;
+    const pulse = 0.75 + 0.25 * Math.sin(time * 0.9 + r.phase);
 
-  titleGradient.addColorStop(0, "#fff1a8");
-  titleGradient.addColorStop(0.3, "#ffffff");
-  titleGradient.addColorStop(0.6, "#ffd700");
-  titleGradient.addColorStop(1, "#fff5c2");
+    const grad = ctx.createLinearGradient(0, baseScreenY - r.height * 0.4, 0, baseScreenY + r.height);
+    grad.addColorStop(0, "rgba(0, 0, 0, 0)");
+    grad.addColorStop(0.35, r.color);
+    grad.addColorStop(0.7, "rgba(45, 212, 191, 0.10)");
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
 
-  ctx.globalAlpha = pulse;
-  ctx.fillStyle = titleGradient;
+    ctx.beginPath();
+    ctx.moveTo(0, height * 0.85);
 
-  ctx.shadowColor = "#ffd700";
-  ctx.shadowBlur = 22;
+    for (let x = 0; x <= width + step; x += step) {
+      const wave =
+        Math.sin(x * r.freq + time * r.speed + r.phase) * r.amp +
+        Math.cos(x * r.freq * 0.5 - time * r.speed * 0.6) * (r.amp * 0.45);
+      ctx.lineTo(x, baseScreenY + wave);
+    }
 
-  ctx.fillText(
-    "MERRY CHRISTMAS",
-    width / 2,
-    isMobile ? 43 : 52
-  );
+    ctx.lineTo(width, height * 0.85);
+    ctx.closePath();
 
-  // Đường trang trí
-  ctx.shadowBlur = 8;
-  ctx.strokeStyle = "rgba(255,215,0,0.65)";
-  ctx.lineWidth = 1;
-
-  const lineY = isMobile ? 67 : 83;
-  const lineWidth = Math.min(width * 0.55, 350);
-
-  ctx.beginPath();
-  ctx.moveTo(width / 2 - lineWidth / 2, lineY);
-  ctx.lineTo(width / 2 + lineWidth / 2, lineY);
-  ctx.stroke();
-
-  // Lời chúc
-  ctx.globalAlpha = 0.9;
-  ctx.font = `${subtitleSize}px Georgia`;
-  ctx.fillStyle = "#fff8dc";
-  ctx.shadowColor = "#facc15";
-  ctx.shadowBlur = 12;
-
-  ctx.fillText(
-    "Chúc bạn một mùa Giáng Sinh an lành và hạnh phúc",
-    width / 2,
-    isMobile ? 88 : 111
-  );
+    ctx.globalAlpha = pulse;
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
 
   ctx.restore();
 }
 
-// ========================================
-// 11. DÒNG CHỮ HƯỚNG DẪN CHẠM MÀN HÌNH
-// ========================================
 
-function drawTouchMessage(time) {
-
-  const alpha = 0.55 + 0.35 * Math.sin(time * 2.5);
-
-  ctx.save();
-
-  ctx.globalAlpha = alpha;
-  ctx.textAlign = "center";
-  ctx.font = width < 600
-    ? "12px Georgia"
-    : "15px Georgia";
-
-  ctx.fillStyle = "#ffe9a6";
-  ctx.shadowColor = "#ffd700";
-  ctx.shadowBlur = 12;
-
-  ctx.fillText(
-    "✦ CHẠM VÀO MÀN HÌNH ĐỂ TẠO PHÁO HOA ✦",
-    width / 2,
-    height - 32
-  );
-
-  ctx.restore();
-}
-
-// ========================================
-// 12. VÒNG LẶP HOẠT ẢNH CHÍNH
-// ========================================
-
-let startTime = null;
+// ==========================================
+// 19. VÒNG LẶP HOẠT ẢNH CHÍNH
+// ==========================================
 
 function render(now) {
 
-  if (!startTime) startTime = now;
+  // Ngăn hoạt ảnh chạy trước khi mở khóa
+  if (!christmasStarted) {
+    requestAnimationFrame(render);
+    return;
+  }
 
-  const elapsed = (now - startTime) / 1000;
+  const elapsed = (now - christmasStartTime) / 1000;
 
-  // Cây mọc trong 4.8 giây
+  // Cây thông mọc trong 4.8 giây
   const growProgress = Math.min(1, elapsed / 4.8);
 
-  // Cây xoay liên tục
-  const rotationAngle = elapsed * 0.72;
+  // Xoay 3D
+    if (cameraControl.autoSpin && !cameraControl.dragging) {
+    cameraControl.yaw += 0.0085;
+  }
+  const rotationAngle = cameraControl.yaw;
 
+  // Tỷ lệ màn hình
   const sceneScale = Math.min(width, height) / 680;
 
-  // Nền đêm
-  const bg = ctx.createLinearGradient(0, 0, 0, height);
-
-  bg.addColorStop(0, "#020611");
-  bg.addColorStop(0.5, "#06152a");
-  bg.addColorStop(1, "#01040c");
-
-  ctx.fillStyle = bg;
+  // Xóa nền
+  ctx.fillStyle = "#000000";
   ctx.fillRect(0, 0, width, height);
+  // Cực quang phía sau
+  drawAurora(elapsed);
 
- // Tuyết rơi
-updateAndDrawSnow();
+    // Tuyết
+  drawSnow();
 
-// Ông già Noel cưỡi tuần lộc bay qua bầu trời
-drawSantaSleigh(elapsed);
+  // Sao băng bay ngang từ cao xuống
+  updateAndDrawShootingStars(now, elapsed);
 
-const renderList = [];
+  const renderList = [];
 
-  // Vòng tròn dưới gốc
-  if (growProgress > 0.15) {
+  // Vòng tròn dưới gốc cây
+  if (growProgress > .15) {
 
     const ringAlpha = Math.min(
       1,
-      (growProgress - 0.15) / 0.35
+      (growProgress - .15) / .35
     );
 
     for (const d of baseDots) {
 
-      const p = project(
+            const p = project(
         d.x, d.y, d.z,
-        rotationAngle, sceneScale
+        rotationAngle, sceneScale,
+        -10, cameraControl.pitch, cameraControl.zoom
       );
 
+
       renderList.push({
+
         depth: p.depth,
+
         draw: () => {
 
           ctx.beginPath();
+
           ctx.arc(
-            p.sx, p.sy,
-            Math.max(0.8, d.size * p.scale),
-            0, Math.PI * 2
+            p.sx,
+            p.sy,
+            Math.max(.8, d.size * p.scale),
+            0,
+            Math.PI * 2
           );
 
           ctx.fillStyle =
-            `rgba(220,225,235,${0.55 * ringAlpha})`;
+            `rgba(220,225,235,${.55 * ringAlpha})`;
 
           ctx.fill();
+
         }
+
       });
+
     }
+
   }
 
-  // Hạt lá cây
+  // Hạt cây thông
   for (const pt of treeParticles) {
 
     if (growProgress < pt.buildOrder) continue;
 
-    const p = project(
+        const p = project(
       pt.x, pt.y, pt.z,
-      rotationAngle, sceneScale
+      rotationAngle, sceneScale,
+      -10, cameraControl.pitch, cameraControl.zoom
     );
 
+
     const sparkle =
-      0.78 + 0.22 * Math.sin(
-        elapsed * 4 + pt.twinkleOffset
+      .78 + .22 * Math.sin(
+        elapsed * 4 + pt.twinkle
       );
 
     renderList.push({
+
       depth: p.depth,
+
       draw: () => {
 
         ctx.beginPath();
+
         ctx.arc(
-          p.sx, p.sy,
-          Math.max(0.9, pt.size * p.scale),
-          0, Math.PI * 2
+          p.sx,
+          p.sy,
+          Math.max(.9, pt.size * p.scale),
+          0,
+          Math.PI * 2
         );
 
         ctx.globalAlpha = sparkle;
         ctx.fillStyle = pt.color;
         ctx.fill();
         ctx.globalAlpha = 1;
+
       }
+
     });
+
   }
 
   // Dây đèn
   for (const l of spiralLights) {
 
-    if (growProgress < l.buildOrder * 0.95) continue;
+    if (growProgress < l.buildOrder * .95) continue;
 
-    const p = project(
+        const p = project(
       l.x, l.y, l.z,
-      rotationAngle, sceneScale
+      rotationAngle, sceneScale,
+      -10, cameraControl.pitch, cameraControl.zoom
     );
 
+
     const pulse =
-      0.65 + 0.35 * Math.sin(elapsed * 6 + l.phase);
+      .65 + .35 * Math.sin(
+        elapsed * 6 + l.phase
+      );
 
     renderList.push({
+
       depth: p.depth + 1,
+
       draw: () => {
 
         ctx.beginPath();
+
         ctx.arc(
-          p.sx, p.sy,
+          p.sx,
+          p.sy,
           Math.max(1.2, l.size * p.scale),
-          0, Math.PI * 2
+          0,
+          Math.PI * 2
         );
 
         ctx.fillStyle = l.color;
         ctx.globalAlpha = pulse;
         ctx.fill();
         ctx.globalAlpha = 1;
+
       }
+
     });
+
   }
 
   // Quả châu
   for (const o of ornaments) {
 
-    if (growProgress < o.buildOrder * 0.95) continue;
+    if (growProgress < o.buildOrder * .95) continue;
 
-    const p = project(
+        const p = project(
       o.x, o.y, o.z,
-      rotationAngle, sceneScale
+      rotationAngle, sceneScale,
+      -10, cameraControl.pitch, cameraControl.zoom
     );
 
-    const pulse =
-      0.8 + 0.2 * Math.sin(elapsed * 4 + o.phase);
 
     renderList.push({
+
       depth: p.depth + 1.5,
+
       draw: () => {
 
         ctx.beginPath();
+
         ctx.arc(
-          p.sx, p.sy,
+          p.sx,
+          p.sy,
           Math.max(1.8, o.size * p.scale),
-          0, Math.PI * 2
+          0,
+          Math.PI * 2
         );
 
-        ctx.globalAlpha = pulse;
         ctx.fillStyle = o.color;
         ctx.fill();
-        ctx.globalAlpha = 1;
+
       }
+
     });
+
   }
 
-  // Hộp quà
+  // Quà dưới gốc cây
   for (const g of gifts) {
 
     if (growProgress < g.appearAt) continue;
 
     for (const pt of g.pts) {
 
-      const p = project(
+            const p = project(
         pt.x, pt.y, pt.z,
-        rotationAngle, sceneScale
+        rotationAngle, sceneScale,
+        -10, cameraControl.pitch, cameraControl.zoom
       );
 
+
       renderList.push({
+
         depth: p.depth,
+
         draw: () => {
 
           ctx.beginPath();
+
           ctx.arc(
-            p.sx, p.sy,
+            p.sx,
+            p.sy,
             Math.max(1.1, pt.size * p.scale),
-            0, Math.PI * 2
+            0,
+            Math.PI * 2
           );
 
           ctx.fillStyle = pt.color;
           ctx.fill();
+
         }
+
       });
+
     }
+
   }
 
   // Sắp xếp độ sâu 3D
@@ -835,7 +2064,7 @@ const renderList = [];
   // Ngôi sao trên đỉnh
   const starProgress = Math.max(
     0,
-    (growProgress - 0.25) / 0.45
+    (growProgress - .25) / .45
   );
 
   drawStar3D(
@@ -846,293 +2075,132 @@ const renderList = [];
     elapsed
   );
 
-  // Pháo hoa vẽ phía trước cây
-  updateAndDrawFireworks();
+   // Ông già Noel và tuần lộc
+  if (growProgress > .25 && getUnreadGiftsCount() < MAX_DROPPED_GIFTS) {
+    drawSantaSleigh(elapsed);
+  }
 
-  // Chữ Giáng Sinh
-  drawGreeting(elapsed);
 
-  // Hướng dẫn tương tác
-  drawTouchMessage(elapsed);
+  // Hộp quà rơi và phong thư
+  updateAndDrawDroppedGift(elapsed);
+
+  // Pháo hoa
+  drawFireworks();
 
   requestAnimationFrame(render);
+
 }
 
+// Bắt đầu vòng lặp render ở trạng thái chờ
 requestAnimationFrame(render);
-  
-// ========================================
-// 11. ÔNG GIÀ NOEL VÀ ĐOÀN TUẦN LỘC
-// ========================================
-
-function drawReindeer(x, y, scale, time, isLeader = false) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-
-  const bounce = Math.sin(time * 9 + x * 0.03) * 2;
-
-  ctx.translate(0, bounce);
-
-  // Thân tuần lộc
-  ctx.fillStyle = "#8b542e";
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 23, 11, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Bụng
-  ctx.fillStyle = "#d5a06b";
-  ctx.beginPath();
-  ctx.ellipse(2, 5, 13, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Cổ
-  ctx.save();
-  ctx.translate(15, -9);
-  ctx.rotate(-0.3);
-  ctx.fillStyle = "#8b542e";
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 7, 16, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  // Đầu
-  ctx.fillStyle = "#a66b3c";
-  ctx.beginPath();
-  ctx.ellipse(22, -21, 10, 8, -0.2, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Mõm
-  ctx.fillStyle = "#d6a078";
-  ctx.beginPath();
-  ctx.ellipse(30, -18, 6, 4, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Mũi đỏ của tuần lộc dẫn đầu
-  if (isLeader) {
-    ctx.save();
-    ctx.shadowColor = "#ff2525";
-    ctx.shadowBlur = 17;
-    ctx.fillStyle = "#ff2525";
-    ctx.beginPath();
-    ctx.arc(35, -19, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // Mắt
-  ctx.fillStyle = "#17100b";
-  ctx.beginPath();
-  ctx.arc(25, -24, 1.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Tai
-  ctx.fillStyle = "#8b542e";
-  ctx.beginPath();
-  ctx.ellipse(16, -28, 4, 7, -0.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Sừng tuần lộc
-  ctx.strokeStyle = "#d8c39a";
-  ctx.lineWidth = 2.5;
-  ctx.lineCap = "round";
-
-  ctx.beginPath();
-  ctx.moveTo(19, -28);
-  ctx.lineTo(14, -39);
-  ctx.lineTo(8, -44);
-  ctx.moveTo(14, -39);
-  ctx.lineTo(16, -48);
-  ctx.moveTo(14, -39);
-  ctx.lineTo(7, -37);
-
-  ctx.moveTo(23, -29);
-  ctx.lineTo(28, -39);
-  ctx.lineTo(34, -44);
-  ctx.moveTo(28, -39);
-  ctx.lineTo(27, -48);
-  ctx.stroke();
-
-  // Chân chuyển động
-  ctx.strokeStyle = "#5c351f";
-  ctx.lineWidth = 3;
-  ctx.lineCap = "round";
-
-  const legMove = Math.sin(time * 10 + x) * 5;
-
-  for (let i = 0; i < 4; i++) {
-    const lx = -14 + i * 10;
-    const move = i % 2 === 0 ? legMove : -legMove;
-
-    ctx.beginPath();
-    ctx.moveTo(lx, 6);
-    ctx.lineTo(lx + move, 19);
-    ctx.lineTo(lx + move + 2, 21);
-    ctx.stroke();
-  }
-
-  // Đuôi
-  ctx.beginPath();
-  ctx.moveTo(-21, -1);
-  ctx.lineTo(-29, -8);
-  ctx.stroke();
-
-  ctx.restore();
-}
-
-function drawSantaSleigh(time) {
-
-  // Tốc độ bay
-  const totalWidth = width + 700;
-  const travel = (time * 75) % totalWidth;
-
-  // Bay từ trái sang phải
-  const flightX = travel - 350;
-
-  // Chuyển động lên xuống
-  const flightY =
-    Math.max(145, height * 0.30) +
-    Math.sin(time * 1.5) * 7;
-
-  // Tỷ lệ phù hợp điện thoại và máy tính
-  const s = Math.max(0.55, Math.min(0.85, width / 900));
-
-  ctx.save();
-
-  ctx.translate(flightX, flightY);
-  ctx.scale(s, s);
-
-  // Ánh sáng huyền ảo quanh đoàn xe
-  ctx.save();
-  ctx.shadowColor = "#ffe8a0";
-  ctx.shadowBlur = 18;
-
-  // Ba chú tuần lộc
-  drawReindeer(95, 0, 0.9, time);
-  drawReindeer(165, 0, 0.9, time);
-  drawReindeer(235, 0, 0.9, time, true);
-
-  ctx.restore();
-
-  // Dây cương nối tuần lộc
-  ctx.save();
-  ctx.strokeStyle = "#e7c58b";
-  ctx.lineWidth = 1.5;
-
-  ctx.beginPath();
-  ctx.moveTo(-65, -3);
-  ctx.lineTo(95, -3);
-  ctx.lineTo(165, -3);
-  ctx.lineTo(235, -3);
-  ctx.stroke();
-
-  ctx.restore();
-
-  // Xe trượt tuyết
-  ctx.save();
-
-  ctx.shadowColor = "#ffd700";
-  ctx.shadowBlur = 12;
-
-  // Thân xe
-  ctx.fillStyle = "#b91c1c";
-
-  ctx.beginPath();
-  ctx.moveTo(-100, -13);
-  ctx.quadraticCurveTo(-78, 5, -30, 5);
-  ctx.lineTo(-5, -9);
-  ctx.lineTo(-14, 7);
-  ctx.quadraticCurveTo(-70, 24, -105, -3);
-  ctx.closePath();
-  ctx.fill();
-
-  // Viền vàng
-  ctx.strokeStyle = "#ffd700";
-  ctx.lineWidth = 3;
-  ctx.stroke();
-
-  // Thanh trượt
-  ctx.beginPath();
-  ctx.moveTo(-112, 10);
-  ctx.quadraticCurveTo(-55, 35, 2, 12);
-  ctx.quadraticCurveTo(12, 8, 0, 5);
-  ctx.strokeStyle = "#facc15";
-  ctx.lineWidth = 4;
-  ctx.stroke();
-
-  ctx.restore();
-
-  // Ghế ông già Noel
-  ctx.fillStyle = "#7f1d1d";
-  ctx.fillRect(-72, -22, 15, 20);
-
-  // Thân ông già Noel
-  ctx.fillStyle = "#c1121f";
-  ctx.beginPath();
-  ctx.ellipse(-57, -25, 16, 19, -0.2, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Viền áo trắng
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(-70, -14, 26, 4);
-
-  // Đầu
-  ctx.fillStyle = "#f1c6a5";
-  ctx.beginPath();
-  ctx.arc(-52, -51, 11, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Râu trắng
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath();
-  ctx.moveTo(-62, -48);
-  ctx.quadraticCurveTo(-53, -33, -42, -48);
-  ctx.quadraticCurveTo(-43, -59, -62, -48);
-  ctx.fill();
-
-  // Mũ Noel
-  ctx.fillStyle = "#dc2626";
-  ctx.beginPath();
-  ctx.moveTo(-63, -57);
-  ctx.lineTo(-48, -76);
-  ctx.lineTo(-40, -55);
-  ctx.closePath();
-  ctx.fill();
-
-  // Viền mũ
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(-65, -58, 26, 5);
-
-  // Chóp mũ
-  ctx.beginPath();
-  ctx.arc(-48, -76, 4, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Mắt
-  ctx.fillStyle = "#222222";
-  ctx.beginPath();
-  ctx.arc(-56, -53, 1.3, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Túi quà phía sau xe
-  ctx.fillStyle = "#8b4513";
-  ctx.beginPath();
-  ctx.ellipse(-91, -27, 13, 17, -0.3, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = "#facc15";
-  ctx.fillRect(-94, -43, 6, 28);
-  ctx.fillRect(-104, -31, 25, 5);
-
-  // Nơ túi quà
-  ctx.beginPath();
-  ctx.arc(-91, -43, 5, 0, Math.PI * 2);
-  ctx.fillStyle = "#ffd700";
-  ctx.fill();
-
-  ctx.restore();
-}
-
 
 </script>
+<script>
+(() => {
+    const PASSWORD = "2512";
+
+    const screen = document.getElementById("passwordScreen");
+    const input = document.getElementById("christmasPassword");
+    const button = document.getElementById("unlockButton");
+    const message = document.getElementById("passwordMessage");
+    const iceLayer = document.getElementById("iceLayer");
+
+    if (!screen || !input || !button) return;
+
+    // Tạo các vệt băng bay từ trên phải xuống dưới trái
+    for (let i = 0; i < 18; i++) {
+        const streak = document.createElement("div");
+
+        streak.className = "ice-streak";
+
+        streak.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        streak.style.animationDelay =
+            (Math.random() * 6) + "s";
+
+        streak.style.height =
+            (45 + Math.random() * 100) + "px";
+
+        streak.style.width =
+            (1 + Math.random() * 3) + "px";
+
+        iceLayer.appendChild(streak);
+    }
+
+    function unlockChristmas() {
+        const enteredPassword = input.value.trim();
+
+        if (enteredPassword === PASSWORD) {
+            message.textContent = "Đang mở món quà Giáng Sinh... 🎄";
+            button.textContent = "Chúc mừng! ✨";
+            button.disabled = true;
+
+            screen.classList.add("hide");
+
+            setTimeout(() => {
+                screen.style.display = "none";
+
+                // BẮT ĐẦU TOÀN BỘ THIỆP
+                christmasStarted = true;
+                christmasStartTime = performance.now();
+
+            }, 1100);
+
+        } else {
+            message.textContent =
+                "Mật khẩu chưa đúng! Hãy thử lại nhé ❄️";
+
+            input.value = "";
+            input.focus();
+
+            input.animate(
+                [
+                    { transform: "translateX(0)" },
+                    { transform: "translateX(-8px)" },
+                    { transform: "translateX(8px)" },
+                    { transform: "translateX(-5px)" },
+                    { transform: "translateX(0)" }
+                ],
+                {
+                    duration: 350,
+                    iterations: 1
+                }
+            );
+        }
+    }
+
+    button.addEventListener("click", unlockChristmas);
+
+    input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            unlockChristmas();
+        }
+    });
+})();
+</script>
+<script>
+(() => {
+  const titleEl = document.getElementById("title");
+  if (!titleEl) return;
+
+  const text = titleEl.textContent.trim();
+  titleEl.textContent = "";
+
+  [...text].forEach((ch, idx) => {
+    const span = document.createElement("span");
+    if (ch === " ") {
+      span.className = "wave-space";
+      span.innerHTML = "&nbsp;";
+    } else {
+      span.className = "wave-char";
+      span.textContent = ch;
+      span.style.animationDelay = `${idx * 0.09}s`;
+    }
+    titleEl.appendChild(span);
+  });
+})();
+</script>
+
 </body>
 </html>
