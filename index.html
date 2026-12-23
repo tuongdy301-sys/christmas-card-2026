@@ -1140,32 +1140,32 @@ const GIFT_PALETTES = [
 
 const CHRISTMAS_LETTERS = [
   {
-    title:"Ánh sáng đầu mùa",
-    badge:"Điều ước ấm áp",
-    body:[
-      "Giáng sinh này, mong rằng mọi mệt mỏi của bạn đều được đặt nhẹ xuống dưới tán thông sáng đèn.",
-      "Chúc bạn có những buổi tối thật yên, một tách cacao nóng và những tin vui đến đúng lúc cần nhất."
-    ],
-    sign:"Chúc bạn đầu mùa đông thật an lành"
-  },
-  {
-    title:"Lời nhắn dịu dàng",
-    badge:"Bình yên ở lại",
-    body:[
-      "Một năm đã đi qua với nhiều điều đáng nhớ. Mong bạn luôn giữ được niềm vui trong những ngày sắp tới.",
-      "Mong rằng năm tới sẽ dịu dàng hơn với những dự định bạn đang ấp ủ."
-    ],
-    sign:"🎄❤️🎄"
-  },
-  {
-    title:"Hẹn gặp mùa sau",
-    badge:"Trọn vẹn niềm vui",
-    body:[
-      "Hộp quà cuối cùng gửi đến bạn một lời chúc: dù đi xa đến đâu, vẫn luôn có một góc ấm áp chờ bạn quay về.",
-      "Chúc bạn và những người thân yêu một mùa Giáng sinh rực rỡ và một năm mới bình an."
-    ],
-    sign:"Chúc bạn cuối đông thật hạnh phúc"
-  }
+  title: "Giáng sinh an lành",
+  badge: "Mùa đông ấm áp",
+  body: [
+    "Chúc bạn một mùa Giáng sinh thật ấm áp, dù ngoài kia trời có lạnh đến đâu.",
+    "Mong những ngày cuối năm mang đến cho bạn thật nhiều niềm vui, tiếng cười và những kỷ niệm đẹp bên người mình yêu quý."
+  ],
+  sign: "🎄❄️🎄"
+},
+{
+  title: "Món quà từ ông già Noel",
+  badge: "Điều ước mùa đông",
+  body: [
+    "Nếu đêm nay bạn có một điều ước, hãy cứ gửi nó vào những bông tuyết đang rơi.",
+    "Mong rằng ông già Noel sẽ mang đến cho bạn một món quà bất ngờ và giúp những ước mơ dần trở thành hiện thực."
+  ],
+  sign: "🎅🎁❄️"
+},
+{
+  title: "Lời chúc cuối năm",
+  badge: "Bình yên ở lại",
+  body: [
+    "Cảm ơn bạn vì đã cố gắng suốt một năm vừa qua, kể cả những ngày chẳng hề dễ dàng.",
+    "Giáng sinh này, chúc bạn được nghỉ ngơi, được yêu thương và bước sang năm mới với thật nhiều hy vọng."
+  ],
+  sign: "🎄❤️🎄"
+}
 ];
 
 function getGiftTargetX(index) {
@@ -2329,6 +2329,27 @@ requestAnimationFrame(render);
   });
 })();
 
+</script>
+  <audio id="noelMusic" autoplay loop preload="auto">
+  <source src="./noel.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noelMusic = document.getElementById("noelMusic");
+
+noelMusic.volume = 0.7;
+
+// Tự động phát khi mở thiệp
+window.addEventListener("load", () => {
+  noelMusic.play().catch(() => {
+    console.log("Trình duyệt yêu cầu chạm màn hình");
+  });
+});
+
+// Nếu bị chặn, phát khi chạm lần đầu
+document.addEventListener("pointerdown", () => {
+  noelMusic.play().catch(() => {});
+}, { once: true });
 </script>
 </body>
 </html>
