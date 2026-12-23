@@ -2330,26 +2330,68 @@ requestAnimationFrame(render);
 })();
 
 </script>
-  <audio id="noelMusic" autoplay loop preload="auto">
+ <audio id="noelMusic" autoplay loop>
   <source src="./noel.mp3" type="audio/mpeg">
 </audio>
 
+<button id="soundBtn">🔊 Bật nhạc</button>
+
+<style>
+#soundBtn {
+  position: fixed;
+  bottom: 70px;
+  right: 15px;
+  z-index: 9999;
+  padding: 12px 18px;
+  border: 1px solid gold;
+  border-radius: 25px;
+  background: #8b0000;
+  color: white;
+  font-size: 15px;
+  box-shadow: 0 0 15px gold;
+  cursor: pointer;
+}
+</style>
+
 <script>
-const noelMusic = document.getElementById("noelMusic");
+const music = document.getElementById("noelMusic");
+const soundBtn = document.getElementById("soundBtn");
 
-noelMusic.volume = 0.7;
+music.volume = 0.7;
 
-// Tự động phát khi mở thiệp
-window.addEventListener("load", () => {
-  noelMusic.play().catch(() => {
-    console.log("Trình duyệt yêu cầu chạm màn hình");
-  });
-});
+function updateSoundButton() {
+  soundBtn.textContent = music.paused
+    ? "🔊 Bật nhạc"
+    : "🔇 Tắt nhạc";
+}
 
-// Nếu bị chặn, phát khi chạm lần đầu
-document.addEventListener("pointerdown", () => {
-  noelMusic.play().catch(() => {});
+async function startMusic() {
+  try {
+    await music.play();
+  } catch (error) {
+    console.log("Cần chạm để phát nhạc");
+  }
+  updateSoundButton();
+}
+
+// Thử phát khi mở thiệp
+window.addEventListener("load", startMusic);
+
+// Phát khi người xem chạm lần đầu
+document.addEventListener("click", function(event) {
+  if (event.target === soundBtn) return;
+  if (music.paused) startMusic();
 }, { once: true });
+
+// Bật hoặc tắt nhạc
+soundBtn.addEventListener("click", async function() {
+  if (music.paused) {
+    await startMusic();
+  } else {
+    music.pause();
+    updateSoundButton();
+  }
+});
 </script>
 </body>
 </html>
